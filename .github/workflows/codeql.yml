@@ -7,9 +7,15 @@ on:
       - release-*
   workflow_dispatch: {}
 
+permissions:
+  contents: read
+
 jobs:
   detect-noop:
     runs-on: ubuntu-18.04
+    permissions:
+      actions: read
+      contents: read
     outputs:
       noop: ${{ steps.noop.outputs.should_skip }}
     steps:
@@ -24,6 +30,9 @@ jobs:
 
   analyze:
     runs-on: ubuntu-18.04
+    permissions:
+      security-events: write
+      contents: read
     needs: detect-noop
     if: needs.detect-noop.outputs.noop != 'true'
 
